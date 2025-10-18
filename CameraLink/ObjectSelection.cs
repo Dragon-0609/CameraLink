@@ -60,7 +60,16 @@ public class ObjectSelection
 		if (node == null) return "None";
 		string hierarchy = GetParentHierarchy(node);
 
-		string index = _inited && DataSaver.Load("ShowIndex", false) ? $" [{_treeNodes.IndexOf(node)}]" : "";
+		string index;
+		if (_inited && DataSaver.Load("ShowIndex", false))
+		{
+			if (node.parent == null)
+				index = $" [{_treeNodes.IndexOf(node)}]";
+			else
+				index = $" [{node.parent.child.IndexOf(node)}]";
+		}
+		else
+			index = "";
 		return hierarchy + node.textName.Replace("¦", "").Replace("|", "") + index;
 	}
 
