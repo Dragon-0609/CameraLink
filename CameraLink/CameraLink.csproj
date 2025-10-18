@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net35</TargetFramework>
+        <AssemblyName>CameraLink</AssemblyName>
+        <Product>Links camera to a gameobject</Product>
+        <Version>1.0.0</Version>
+        <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+        <LangVersion>latest</LangVersion>
+        <RestoreAdditionalProjectSources>
+            https://api.nuget.org/v3/index.json;
+            https://nuget.bepinex.dev/v3/index.json;
+            https://nuget.samboy.dev/v3/index.json
+        </RestoreAdditionalProjectSources>
+        <RootNamespace>CameraLink</RootNamespace>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="BepInEx.Analyzers" Version="1.*" PrivateAssets="all"/>
+        <PackageReference Include="BepInEx.Core" Version="5.*"/>
+        <PackageReference Include="BepInEx.PluginInfoProps" Version="2.*"/>
+        <PackageReference Include="UnityEngine.Modules" Version="5.6.2" IncludeAssets="compile"/>
+    </ItemGroup>
+
+    <ItemGroup Condition="'$(TargetFramework.TrimEnd(`0123456789`))' == 'net'">
+        <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.2" PrivateAssets="all"/>
+    </ItemGroup>
+
+    <ItemGroup>
+      <Reference Include="Assembly-CSharp">
+        <HintPath>..\..\..\..\..\Games\Koikatsu\CharaStudio_Data\Managed\Assembly-CSharp.dll</HintPath>
+      </Reference>
+      <Reference Include="KKAPI">
+        <HintPath>..\..\..\..\..\Games\Koikatsu\BepInEx\plugins\KKAPI.dll</HintPath>
+      </Reference>
+      <Reference Include="KK_MoarCamz">
+        <HintPath>..\..\..\..\..\Games\Koikatsu\BepInEx\plugins\KK_MoarCamz.dll</HintPath>
+      </Reference>
+      <Reference Include="UnityEngine">
+        <HintPath>..\..\..\..\..\Games\Koikatsu\CharaStudio_Data\Managed\UnityEngine.dll</HintPath>
+      </Reference>
+    </ItemGroup>
+</Project>
