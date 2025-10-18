@@ -1,4 +1,5 @@
 ﻿namespace CameraLink.Utils.Data;
+// ReSharper disable InconsistentNaming
 
 public static class PluginInfo
 {

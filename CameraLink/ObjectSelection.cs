@@ -22,7 +22,7 @@ public class ObjectSelection
 
 	private List<TreeNodeObject> _treeNodes; 
 	
-	public void Start()
+	public void Init()
 	{
 		if (!_inited)
 		{
@@ -61,7 +61,7 @@ public class ObjectSelection
 		string hierarchy = GetParentHierarchy(node);
 
 		string index = _inited && DataSaver.Load("ShowIndex", false) ? $" [{_treeNodes.IndexOf(node)}]" : "";
-		return hierarchy + node.textName + index;
+		return hierarchy + node.textName.Replace("¦", "").Replace("|", "") + index;
 	}
 
 	private static string GetParentHierarchy(TreeNodeObject node)

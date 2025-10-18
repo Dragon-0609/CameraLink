@@ -56,7 +56,7 @@ public class Plugin : GenericPlugin
 
     private void Init()
     {
-        _selection.Start();
+        _selection.Init();
     }
 
     public void LinkSelectedObjectToCamera(int cameraIndex)

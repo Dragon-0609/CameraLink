@@ -1,6 +1,7 @@
 ﻿using BepInEx.Configuration;
 using CameraLink.Utils.Data;
 using KKAPI;
+using KKAPI.Utilities;
 using UnityEngine;
 using static CameraLink.Utils.Data.ConfigDescriptions;
 
@@ -8,7 +9,8 @@ namespace CameraLink;
 
 public class UIManager : MonoBehaviour
 {
-
+	private const int WindowID = 2025069; 
+	
 	private bool _uiActive = false;
 	private Rect _windowPosition = new(500f, 240f, 300f, 240f);
 	private int _selected;
@@ -34,7 +36,8 @@ public class UIManager : MonoBehaviour
 		if (!_uiActive) return;
 		if (KoikatuAPI.GetCurrentGameMode() != GameMode.Studio) return;
 
-		GUI.Window(69, _windowPosition, DrawWindow, "Camera Link");
+		_windowPosition = GUI.Window(WindowID, _windowPosition, DrawWindow, "Camera Link");
+		IMGUIUtils.EatInputInRect(_windowPosition);
 	}
 
 	private void DrawWindow(int id)
@@ -59,7 +62,7 @@ public class UIManager : MonoBehaviour
 
 			_selected = GUILayout.SelectionGrid(_selected, ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"], 5);
 
-			GUILayout.Label($"Selected: {_selected}");
+			GUILayout.Label($"Selected: {_selected + 1}");
 
 			GUILayout.Space(15);
 
@@ -67,11 +70,11 @@ public class UIManager : MonoBehaviour
 			{
 				LinkSelected();
 			}
-			
-			GUI.DragWindow();
+
 		}
 
 		GUILayout.EndVertical();
+		GUI.DragWindow();
 	}
 
 	private void LinkSelected()
