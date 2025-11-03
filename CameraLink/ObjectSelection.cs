@@ -15,8 +15,10 @@ public class ObjectSelection
 	private GuideObject _selectedWorkspaceObject;
 	private GuideObject _lastSelectedWorkspaceObject;
 	private Transform _selectedBone;
+	private GuideObject _selectedGuideObject;
 
 	public Transform SelectedTransform => _selectedBone;
+	public GuideObject SelectedObject => _selectedGuideObject;
 
 	private bool _inited = false;
 
@@ -49,7 +51,10 @@ public class ObjectSelection
 		if (key != null && Singleton<Studio.Studio>.Instance.dicInfo.TryGetValue(key, out ObjectCtrlInfo objectCtrlInfo))
 			_selectedWorkspaceObject = objectCtrlInfo.guideObject;
 		if (_selectedWorkspaceObject != _lastSelectedWorkspaceObject && _selectedWorkspaceObject != null)
+		{
 			_selectedBone = _selectedWorkspaceObject.transformTarget;
+			_selectedGuideObject = _selectedWorkspaceObject;
+		}
 		_lastSelectedWorkspaceObject = _selectedWorkspaceObject;
 		
 	}

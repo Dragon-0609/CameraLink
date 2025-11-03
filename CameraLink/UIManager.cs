@@ -9,15 +9,21 @@ namespace CameraLink;
 
 public class UIManager : MonoBehaviour
 {
+	public static UIManager Instance;
+	
 	private const int WindowID = 2025069; 
 	
 	private bool _uiActive = false;
 	private Rect _windowPosition = new(500f, 240f, 300f, 240f);
 	private int _selected;
 
+	public int SelectedCameraIndex => _selected;
+
 
 	private void Awake()
 	{
+		Instance = this;
+		
 		useGUILayout = true;
 		DataSaver.ValidateConfig("HotKey", new KeyboardShortcut(KeyCode.C, KeyCode.LeftAlt),
 			description: HotkeyDescription);

@@ -1,9 +1,8 @@
-﻿using System.Collections.Generic;
-using BepInEx;
+﻿using BepInEx;
 using BepInEx.Logging;
 using CameraLink.Utils;
-using MoarCamz;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using static CameraLink.Utils.Data.PluginInfo;
 
 namespace CameraLink;
@@ -18,8 +17,6 @@ public class Plugin : GenericPlugin
 
     private ObjectSelection _selection;
     
-    private MoarCamzPlugin Camz => MoarCamzPlugin.Instance;
-    private List<MoarCamzData> Data => Camz.MoarCamz;
     private Studio.CameraControl.CameraData[] SceneData => Singleton<Studio.Studio>.Instance.sceneInfo.cameraData;
 
     public ObjectSelection Selection => _selection;
@@ -30,7 +27,7 @@ public class Plugin : GenericPlugin
         base.Awake();
         
         Logger = base.Logger;
-        Logger.LogInfo($"Plugin {MyPluginInfo.PLUGIN_GUID} is loaded");
+        Logger.LogInfo($"Plugin {PACKAGE_NAME} is loaded");
 
         _selection = new ObjectSelection();
         
@@ -45,25 +42,24 @@ public class Plugin : GenericPlugin
         _selection.Update();
     }
 
-    protected override void LevelLoaded(int i)
+    protected override void LevelLoaded(Scene scene, LoadSceneMode mode)
     {
-        base.LevelLoaded(i);
-        
-        if (i != 1)
-            return;
         Init();
+        base.LevelLoaded(scene, mode);
     }
 
     private void Init()
     {
         _selection.Init();
+        CameraManager.Instance.Init();
     }
 
     public void LinkSelectedObjectToCamera(int cameraIndex)
     {
         Debug.Log($"Linking camera {cameraIndex} to {Selection.GetSelectedName()}");
 
-        CameraManager.Instance.Link(cameraIndex, Selection.GetSelectedName(), Selection.SelectedTransform);
+        CameraManager.Instance.Link(cameraIndex, Selection.GetSelectedName(), Selection.SelectedTransform,
+            Selection.SelectedObject);
     }
 
     protected override void OnDestroy()
